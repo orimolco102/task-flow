@@ -1,0 +1,40 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-gateway
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - task-flow-frontend
+      - task-flow-backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  task-flow-backend:
+    build:
+      context: ./backend
+    image: orimolco/task-flow-class-api:v1
+    container_name: task-flow-api
+    expose:
+      - "3000"
+    environment:
+      - PORT=3000
+    networks:
+      - app-network
+
+  task-flow-frontend:
+    build:
+      context: ./frontend
+    image: orimolco/task-flow-class-frontend:v1
+    container_name: task-flow-frontend
+    expose:
+      - "80"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
