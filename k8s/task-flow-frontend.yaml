@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: task-flow-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: task-flow-frontend
+  ports:
+    - port: 80
+      targetPort: 80
