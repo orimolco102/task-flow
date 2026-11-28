@@ -5,7 +5,7 @@ metadata:
   labels:
     app: task-flow-frontend
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: task-flow-frontend
