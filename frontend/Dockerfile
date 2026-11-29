@@ -5,4 +5,4 @@ COPY index.html /usr/share/nginx/html/index.html
 COPY css/ /usr/share/nginx/html/css/
 COPY js/ /usr/share/nginx/html/js/
 
-EXPOSE 8000
+EXPOSE 80
